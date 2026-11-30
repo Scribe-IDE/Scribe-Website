@@ -237,6 +237,9 @@ $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
           <caption><span class="label">Table 1:</span> Further features.</caption>
           <thead><tr><th>Feature</th><th>What it does</th></tr></thead>
           <tbody>
+            <tr><td>Python language server</td><td>Completion, hover docs, go to definition, find references, rename and problems as you type, in scripts and notebook cells. BasedPyright, Pyright or pylsp.</td></tr>
+            <tr><td>Your environment</td><td>Each project runs its own <code>.venv</code>; the kernel, notebooks and language server all use the same Python.</td></tr>
+            <tr><td>LaTeX engine</td><td>Tectonic, pdfLaTeX, XeLaTeX or LuaLaTeX, chosen per paper.</td></tr>
             <tr><td>Writing checks</td><td>Eleven common slips underlined, each with a fix: <code>~</code> before <code>\ref</code>, straight quotes, <code>$$</code>, a repeated word.</td></tr>
             <tr><td>Hover previews</td><td>Over <code>\ref</code>, the equation typeset or the figure drawn; over <code>\cite</code>, the paper.</td></tr>
             <tr><td>Snippets</td><td><code>fig</code>, <code>tab</code>, <code>eq</code> and Tab; your own too, or imported from VS Code.</td></tr>
@@ -274,6 +277,8 @@ $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
             <tr><td>Collaborators</td><td>Through git</td><td>One per project, editing live</td></tr>
             <tr><td>Git</td><td>Built in</td><td>Paid plans</td></tr>
             <tr><td>Python figures and numbers in the text</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Python completion and checking</td><td>Yes, from a language server</td><td>No</td></tr>
+            <tr><td>Choice of engine</td><td>Tectonic, pdfLaTeX, XeLaTeX, LuaLaTeX</td><td>pdfLaTeX, XeLaTeX, LuaLaTeX</td></tr>
             <tr><td>Notes with maths, revision cards</td><td>Yes</td><td>No</td></tr>
             <tr><td>Nothing to install</td><td>No, it's an app</td><td>Yes</td></tr>
           </tbody>
@@ -289,9 +294,9 @@ $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
         <div><dt>Rust core.</dt><dd>Files, compiling, notebooks, git and the terminal run in Rust. Every path is checked to stay inside the project, and saves are atomic, so a crash never leaves half a file.</dd></div>
         <div><dt>Vim keys.</dt><dd>Normal, insert and visual modes in the editor and in notebook cells, with <code>:w</code>, <code>:q</code> and <code>:wq</code>. Absolute or relative line numbers, multiple cursors, rectangular selection.</dd></div>
         <div><dt>The editor.</dt><dd>CodeMirror&nbsp;6, with completion that knows your labels, citations, figures and notebook values, project-wide search, and the macOS spell checker.</dd></div>
-        <div><dt>TeX.</dt><dd>Tectonic, or TeX Live through <code>latexmk</code>. SyncTeX works both ways between source and PDF; the build goes to <code>build/</code>, out of your way.</dd></div>
+        <div><dt>TeX.</dt><dd>Tectonic, pdfLaTeX, XeLaTeX or LuaLaTeX, chosen per paper, through <code>latexmk</code> when it is there. SyncTeX works both ways between source and PDF; the build goes to <code>build/</code>, out of your way.</dd></div>
         <div><dt>PDF and maths.</dt><dd>pdf.js with a selectable text layer, so text in the PDF can be found in the source. KaTeX typesets formulas in notes and in the live preview.</dd></div>
-        <div><dt>Python.</dt><dd>Notebooks are plain <code>.py</code> files with <code># %%</code> cells, or <code>.ipynb</code>. A kernel per project keeps state between cells; figures are saved as vector PDF.</dd></div>
+        <div><dt>Python.</dt><dd>Notebooks are plain <code>.py</code> files with <code># %%</code> cells, or <code>.ipynb</code>. A kernel per project keeps state between cells; figures are saved as vector PDF. Each project runs its own Python, its <code>.venv</code> if it has one, and a language server checks the code as you type.</dd></div>
         <div><dt>Git and a terminal.</dt><dd>Commit, push and diff from a panel, and a real terminal running your own shell on a pseudo-terminal.</dd></div>
         <div><dt>Offline and private.</dt><dd>Everything works without a connection. No account, no telemetry; the network is used only when you ask: looking up a DOI or arXiv ID, installing Tectonic, fetching a TeX package for the first time, or talking to the AI provider you set up.</dd></div>
       </dl>

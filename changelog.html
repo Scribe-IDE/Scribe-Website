@@ -46,6 +46,41 @@
     </header>
 
     <section>
+      <h2>Next version</h2>
+      <p>The biggest update since Scribe came out: Python gets an IDE's tools, and each paper chooses its LaTeX engine. Coming in the next release; until then it can be built from the source on <a href="https://github.com/Scribe-IDE/Scribe">GitHub</a>.</p>
+      <div class="entry">
+        <h3>Python, like an IDE</h3>
+        <ul>
+          <li><strong>A Python language server</strong> (BasedPyright, Pyright or python-lsp-server): completion, documentation on hover, the parameters of a call as you type it, go to definition (<kbd>F12</kbd> or <kbd>⌘</kbd>-click), find references (<kbd>⇧F12</kbd>) and rename across files (<kbd>F2</kbd>).</li>
+          <li><strong>Problems as you type,</strong> underlined in the code and listed in the Problems tab next to the compile's. The server's own output has a Python tab in the log.</li>
+          <li><strong>In notebook cells too,</strong> in <code># %%</code> files and <code>.ipynb</code>: a problem in cell 3 is shown in cell 3.</li>
+          <li><strong>Nothing to set up.</strong> Settings &gt; Python picks the server; <strong>Install BasedPyright</strong> installs one with nothing but Python.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>Your Python environment</h3>
+        <ul>
+          <li><strong>Each project runs its own Python:</strong> its <code>.venv</code>, <code>venv</code> or <code>env</code> when it has one, else an activated conda or virtualenv, else the one on your PATH; or choose one in Settings &gt; Python. The kernel, Run Notebooks, Run File and the language server all use the same one.</li>
+          <li><strong>A missing package says where to put it:</strong> the log names the Python that ran and gives the exact <code>pip install</code> command for it.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>Compiling</h3>
+        <ul>
+          <li><strong>Choose the engine per paper:</strong> Tectonic, pdfLaTeX, XeLaTeX or LuaLaTeX, in Settings &gt; Build. Without <code>latexmk</code>, Scribe runs BibTeX or Biber and the extra passes itself.</li>
+          <li><strong>Errors that say what to do:</strong> a missing engine, Python or git, a refused download, or a kernel that stopped each come with what happened and the next step.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>Windows, Linux and the start-up</h3>
+        <ul>
+          <li>New papers and the welcome page say <code>Ctrl+Enter</code> on Windows and Linux, and it compiles with the terminal focused too.</li>
+          <li>Starting Scribe no longer hangs on a shell profile that prints a lot or leaves a job running.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
       <h2>Version 1.2.3</h2>
       <p>Download it from the <a href="https://github.com/Scribe-IDE/Scribe/releases/tag/v1.2.3">release on GitHub</a>; earlier versions offer to update themselves.</p>
       <div class="entry">

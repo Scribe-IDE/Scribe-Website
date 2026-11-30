@@ -50,6 +50,7 @@
       <ol>
         <li><a href="#start">Getting started</a></li>
         <li><a href="#notebooks">Notebooks and the paper</a></li>
+        <li><a href="#python">Python</a></li>
         <li><a href="#writing">Writing LaTeX</a></li>
         <li><a href="#tikz">TikZ</a></li>
         <li><a href="#assistant">The assistant</a></li>
@@ -64,7 +65,7 @@
     <section id="start">
       <h2>Getting started</h2>
       <p>Open a folder as a project with <strong>Open Project</strong> (<kbd>⌘O</kbd>), start one from a template with <strong>New Project</strong>, or bring one in with <strong>Import from Overleaf or Git</strong>, which takes Overleaf's zip download or a git link. The paper is the <code>.tex</code> file with <code>\documentclass</code> in it, usually <code>main.tex</code>.</p>
-      <p>Press <kbd>⌘↵</kbd> to compile; the PDF appears on the right. If no LaTeX is installed, Scribe offers to install Tectonic, about 20&nbsp;MB, which fetches the packages a paper needs the first time it compiles. With TeX Live installed, Scribe uses <code>latexmk</code>.</p>
+      <p>Press <kbd>⌘↵</kbd> to compile; the PDF appears on the right. If no LaTeX is installed, Scribe offers to install Tectonic, about 20&nbsp;MB, which fetches the packages a paper needs the first time it compiles. With TeX Live installed, Scribe uses <code>latexmk</code>. To compile with a particular engine, choose pdfLaTeX, XeLaTeX, LuaLaTeX or Tectonic in <strong>Settings &gt; Build &gt; Engine</strong>; the choice is kept with the project.</p>
       <p>Double-click the PDF to jump to the line that made it, or press <kbd>⇧⌘J</kbd> to go the other way. Select text in the PDF and press <strong>Show in source</strong> to find it in the LaTeX. Every command is in the menus, and in the command palette, <kbd>⇧⌘P</kbd>.</p>
     </section>
 
@@ -93,6 +94,19 @@ nbmath(<span class="s">"model"</span>, sympy_expression)                        
         <div><dt><code>\nbenv</code></dt><dd>How the notebooks last ran: Python and package versions, the seed, the git commit and the date. Useful in an appendix on reproducibility.</dd></div>
       </dl>
       <p>A value no notebook has exported prints as <strong>??</strong> in the PDF, and <strong>Check Before Submitting</strong> lists it.</p>
+    </section>
+
+    <section id="python">
+      <h2>Python</h2>
+      <p>Python files and notebook cells are checked by a language server as you type, the way an IDE does it. Scribe uses BasedPyright, Pyright or python-lsp-server, whichever is installed; if none is, <strong>Settings &gt; Python &gt; Install BasedPyright</strong> sets one up with nothing but Python.</p>
+      <dl class="tech-list single">
+        <div><dt>Completion and hover.</dt><dd>Names, methods and modules complete as you type, with their documentation beside the list. Rest the pointer on a name for its signature and docstring; typing <code>(</code> shows the parameters of the call.</dd></div>
+        <div><dt>Go to definition.</dt><dd><kbd>F12</kbd> or <kbd>⌘</kbd>-click opens where a name is defined, in this file, another one, or another notebook cell.</dd></div>
+        <div><dt>Find references and rename.</dt><dd><kbd>⇧F12</kbd> lists every use in the Problems tab; <kbd>F2</kbd> renames a name everywhere it is used, open files and closed ones alike.</dd></div>
+        <div><dt>Problems.</dt><dd>Undefined names, wrong arguments and missing imports are underlined and listed in the Problems tab, next to the compile's. In a notebook, the list says which cell. Checking is Pyright's standard mode; a <code>pyrightconfig.json</code> or <code>[tool.pyright]</code> in <code>pyproject.toml</code> changes it.</dd></div>
+        <div><dt>Which Python.</dt><dd>A project runs its own <code>.venv</code>, <code>venv</code> or <code>env</code> when it has one, else an activated conda or virtualenv, else <code>python3</code> from your PATH. <strong>Settings &gt; Python &gt; Interpreter</strong> shows which, <strong>Choose…</strong> sets another, and <strong>Detect</strong> finds it again. The kernel, Run Notebooks, Run File and the language server all use it, and when a package is missing the log gives the <code>pip install</code> command for that Python.</dd></div>
+        <div><dt>The server's output.</dt><dd>The log's <strong>Python</strong> tab shows what the language server says; <strong>Build &gt; Restart Python Language Server</strong> starts it again.</dd></div>
+      </dl>
     </section>
 
     <section id="writing">
@@ -213,6 +227,8 @@ nbmath(<span class="s">"model"</span>, sympy_expression)                        
             <tr><td><kbd>⌥⌘D</kbd></td><td>Insert a sketch</td><td><kbd>⌘B</kbd></td><td>Show or hide the sidebar</td></tr>
             <tr><td><kbd>⌘J</kbd></td><td>Show or hide the log</td><td><kbd>⌘O</kbd></td><td>Open a project</td></tr>
             <tr><td><kbd>⌘=</kbd></td><td>Zoom in</td><td><kbd>⌘−</kbd></td><td>Zoom out</td></tr>
+            <tr><td><kbd>F12</kbd></td><td>Go to definition (Python)</td><td><kbd>⇧F12</kbd></td><td>Find references (Python)</td></tr>
+            <tr><td><kbd>F2</kbd></td><td>Rename a name (Python)</td><td></td><td></td></tr>
           </tbody>
         </table>
       </div>
